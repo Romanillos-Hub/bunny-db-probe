@@ -12,6 +12,6 @@ RUN --mount=type=cache,target=/usr/local/cargo/registry \
  && cp target/release/bunny-db-probe /probe
 
 FROM gcr.io/distroless/cc-debian12:nonroot
-COPY --from=build /probe /app/probe
+COPY --from=build /probe /app/server
 EXPOSE 8080
-ENTRYPOINT ["/app/probe"]
+ENTRYPOINT ["/app/server"]
