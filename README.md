@@ -42,7 +42,9 @@ curl -X POST -H "Authorization: Bearer $PROBE_TOKEN" http://localhost:8080/run \
 
 An empty body runs the defaults. Unknown fields or values are refused with
 `400`, and so is a run estimated to take longer than `PROBE_MAX_SECONDS`
-(split it into several calls).
+(split it into several calls). Behind a Magic Containers endpoint, keep it
+under 60 s: the CDN answers `504` to a request that takes longer, though the
+run goes on and keeps the probe busy until it ends.
 
 ## What comes back
 
